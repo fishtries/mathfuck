@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620">
+  <defs>
+    <style>
+      .bg { fill: #131722; }
+      .card { fill: #1e2433; stroke: #334155; stroke-width: 1.5; rx: 8; }
+      .title { font-family: 'DejaVu Sans', sans-serif; font-size: 20px; font-weight: bold; fill: #f8fafc; }
+      .subtitle { font-family: 'DejaVu Sans', sans-serif; font-size: 13.5px; fill: #94a3b8; }
+      .card-title { font-family: 'DejaVu Sans', sans-serif; font-size: 15px; font-weight: bold; }
+      .label { font-family: 'DejaVu Sans', sans-serif; font-size: 12.5px; fill: #e2e8f0; }
+      .label-sm { font-family: 'DejaVu Sans', sans-serif; font-size: 11.5px; fill: #94a3b8; }
+      .math { font-family: 'DejaVu Serif', serif; font-style: italic; font-size: 14.5px; fill: #ffffff; }
+      .math-bold { font-family: 'DejaVu Serif', serif; font-weight: bold; font-size: 15px; fill: #ffffff; }
+      .badge-pink { fill: #831843; stroke: #db2777; stroke-width: 1; rx: 6; }
+      .badge-blue { fill: #0c4a6e; stroke: #0284c7; stroke-width: 1; rx: 6; }
+      .badge-green { fill: #064e3b; stroke: #059669; stroke-width: 1; rx: 6; }
+      .cell-red { fill: #ef4444; stroke: #b91c1c; stroke-width: 1.5; }
+      .cell-yellow { fill: #eab308; stroke: #ca8a04; stroke-width: 1.5; }
+      .cell-blue { fill: #3b82f6; stroke: #1d4ed8; stroke-width: 1.5; }
+      .cell-green { fill: #22c55e; stroke: #15803d; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="620" class="bg" rx="12"/>
+
+  <!-- Main Title -->
+  <text x="35" y="38" class="title">Разбор Задачи 10: Раскраска полоски 1×5</text>
+  <text x="35" y="60" class="subtitle">Применение правил комбинаторики и принципа включения-исключения к раскраскам полоски</text>
+
+  <!-- Left Panel: Problem 10(a) - 2 colors -->
+  <rect x="30" y="80" width="460" height="515" class="card"/>
+  <text x="45" y="108" class="card-title" style="fill: #eab308;">Пункт (а): 2 цвета (красный, жёлтый)</text>
+  <text x="45" y="128" class="label-sm" style="fill: #fde047;">Оба цвета обязательно должны быть использованы!</text>
+
+  <!-- Strip 1x5 illustration -->
+  <g transform="translate(60, 145)">
+    <rect x="0" y="0" width="60" height="42" class="cell-red" rx="3"/>
+    <rect x="65" y="0" width="60" height="42" class="cell-yellow" rx="3"/>
+    <rect x="130" y="0" width="60" height="42" class="cell-red" rx="3"/>
+    <rect x="195" y="0" width="60" height="42" class="cell-red" rx="3"/>
+    <rect x="260" y="0" width="60" height="42" class="cell-yellow" rx="3"/>
+    <text x="25" y="26" class="math-bold" style="font-size: 13px; fill: #ffffff;">К</text>
+    <text x="90" y="26" class="math-bold" style="font-size: 13px; fill: #000000;">Ж</text>
+    <text x="155" y="26" class="math-bold" style="font-size: 13px; fill: #ffffff;">К</text>
+    <text x="220" y="26" class="math-bold" style="font-size: 13px; fill: #ffffff;">К</text>
+    <text x="285" y="26" class="math-bold" style="font-size: 13px; fill: #000000;">Ж</text>
+  </g>
+
+  <!-- Method 1 -->
+  <rect x="45" y="205" width="430" height="155" style="fill: #1e1b4b; stroke: #4338ca; stroke-width: 1; rx: 6;"/>
+  <text x="58" y="228" class="label" style="font-weight: bold; fill: #a5b4fc;">Способ 1: Прямой перебор (число сочетаний C_5^k):</text>
+  <text x="58" y="250" class="label-sm" style="fill: #e0e7ff;">• 1 К, 4 Ж:  выбрать 1 клетку из 5  ⇒  C_5^1 = 5 способов</text>
+  <text x="58" y="272" class="label-sm" style="fill: #e0e7ff;">• 2 К, 3 Ж:  выбрать 2 клетки из 5  ⇒  C_5^2 = 5·4/2 = 10 способов</text>
+  <text x="58" y="294" class="label-sm" style="fill: #e0e7ff;">• 3 К, 2 Ж:  выбрать 3 клетки из 5  ⇒  C_5^3 = C_5^2 = 10 способов</text>
+  <text x="58" y="316" class="label-sm" style="fill: #e0e7ff;">• 4 К, 1 Ж:  выбрать 4 клетки из 5  ⇒  C_5^4 = 5 способов</text>
+  <text x="58" y="342" class="math-bold" style="font-size: 14px; fill: #fef08a;">Итого:  5 + 10 + 10 + 5 = 30 способов</text>
+
+  <!-- Method 2: Complement -->
+  <rect x="45" y="375" width="430" height="155" class="badge-blue"/>
+  <text x="58" y="398" class="label" style="font-weight: bold; fill: #7dd3fc;">Способ 2: Метод дополнения (быстрый способ):</text>
+  <text x="58" y="420" class="label-sm" style="fill: #bae6fd;">1. Всего раскрасок без ограничений (правило произведения):</text>
+  <text x="75" y="442" class="math-bold" style="font-size: 15px; fill: #ffffff;">2 × 2 × 2 × 2 × 2 = 2^5 = 32 раскраски</text>
+  <text x="58" y="468" class="label-sm" style="fill: #bae6fd;">2. Вычитаем «запрещённые» (монохромные) раскраски:</text>
+  <text x="75" y="488" class="label-sm" style="fill: #fbcfe8;">• Все клетки красные: 1 способ  |  Все клетки жёлтые: 1 способ</text>
+  <text x="58" y="515" class="math-bold" style="font-size: 15px; fill: #fef08a;">Ответ:  2^5 − 2 = 32 − 2 = 30 способов</text>
+
+  <text x="45" y="565" class="label-sm" style="fill: #94a3b8;">Этот результат (30 для пары цветов) используется в пункте (б)!</text>
+
+  <!-- Right Panel: Problem 10(b) - 3 colors -->
+  <rect x="510" y="80" width="460" height="515" class="card"/>
+  <text x="525" y="108" class="card-title" style="fill: #34d399;">Пункт (б): 3 цвета (красный, синий, зелёный)</text>
+  <text x="525" y="128" class="label-sm" style="fill: #6ee7b7;">Все три цвета обязательно должны быть использованы!</text>
+
+  <!-- 3-color strip example -->
+  <g transform="translate(540, 145)">
+    <rect x="0" y="0" width="60" height="42" class="cell-red" rx="3"/>
+    <rect x="65" y="0" width="60" height="42" class="cell-blue" rx="3"/>
+    <rect x="130" y="0" width="60" height="42" class="cell-green" rx="3"/>
+    <rect x="195" y="0" width="60" height="42" class="cell-red" rx="3"/>
+    <rect x="260" y="0" width="60" height="42" class="cell-blue" rx="3"/>
+    <text x="25" y="26" class="math-bold" style="font-size: 13px; fill: #ffffff;">К</text>
+    <text x="90" y="26" class="math-bold" style="font-size: 13px; fill: #ffffff;">С</text>
+    <text x="155" y="26" class="math-bold" style="font-size: 13px; fill: #ffffff;">З</text>
+    <text x="220" y="26" class="math-bold" style="font-size: 13px; fill: #ffffff;">К</text>
+    <text x="285" y="26" class="math-bold" style="font-size: 13px; fill: #ffffff;">С</text>
+  </g>
+
+  <!-- Total combinations -->
+  <rect x="525" y="205" width="430" height="60" style="fill: #0f172a; stroke: #334155; rx: 6;"/>
+  <text x="538" y="228" class="label" style="font-weight: bold; fill: #f8fafc;">Всего раскрасок в 3 цвета без ограничений:</text>
+  <text x="538" y="250" class="math-bold" style="font-size: 15px; fill: #38bdf8;">3 × 3 × 3 × 3 × 3 = 3^5 = 243 раскраски</text>
+
+  <!-- Subtraction of bad cases via Venn diagram logic -->
+  <rect x="525" y="275" width="430" height="150" class="badge-pink"/>
+  <text x="538" y="298" class="label" style="font-weight: bold; fill: #f472b6;">Вычитание неполных раскрасок:</text>
+  
+  <text x="538" y="322" class="label-sm" style="font-weight: bold; fill: #fbcfe8;">1. Раскраски ровно в 1 цвет (монохромные):</text>
+  <text x="555" y="340" class="label-sm" style="fill: #ffffff;">Все К (1) + Все С (1) + Все З (1) = 3 способа</text>
+
+  <text x="538" y="365" class="label-sm" style="font-weight: bold; fill: #fbcfe8;">2. Раскраски ровно в 2 цвета (из пункта а):</text>
+  <text x="555" y="383" class="label-sm" style="fill: #ffffff;">• (К и С): 30  |  (К и З): 30  |  (С и З): 30</text>
+  <text x="555" y="401" class="label-sm" style="fill: #ffffff;">Всего для трёх пар: 3 × 30 = 90 способов</text>
+
+  <!-- Result box -->
+  <rect x="525" y="440" width="430" height="115" class="badge-green"/>
+  <text x="538" y="465" class="label" style="font-weight: bold; fill: #6ee7b7;">Итоговый подсчёт (все 3 цвета участвуют):</text>
+  <text x="538" y="492" class="math-bold" style="font-size: 17px; fill: #ffffff;">N = 243 − 3 − 90 = 150 способов</text>
+  <text x="538" y="518" class="label-sm" style="fill: #a7f3d0;">Или по формуле включений-исключений для «отсутствующих» цветов:</text>
+  <text x="538" y="538" class="math-bold" style="font-size: 13px; fill: #fef08a;">3^5 − C_3^1 · 2^5 + C_3^2 · 1^5 = 243 − 96 + 3 = 150</text>
+</svg>
